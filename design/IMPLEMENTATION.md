@@ -7,6 +7,11 @@ the two disagree, PLAN.md wins and this file is stale.
 
 Scope: v1, photos only, Hono on Cloudflare Workers with a Mac mode that runs the same code.
 
+**Status, 26 Dec 2026.** Steps 1–6 are written and the code typechecks, serves and passes its
+pure-function checks locally. Step 0, the spike, is the part that cannot be done from here: it needs
+your Google and Cloudflare accounts and the TV. Deployment is `docs/DEPLOY.md`, day-to-day use is
+`docs/USAGE.md`.
+
 ## Before the first line of code
 
 | Step | What | Check it worked |
@@ -37,26 +42,43 @@ drive-slideshow/
     worker.ts       Cloudflare entry — export default { fetch, scheduled }
     node.ts         Mac entry — @hono/node-server + caffeinate-friendly
     auth.ts         OAuth code exchange, refresh, "is the token alive" check
-    drive.ts        Drive API v3 client: listFolder, thumbnailUrl, fetchBytes
+    drive.ts        Drive API v3 client: listChildren, sizedThumbnail, fetchOriginal
     indexer.ts      Recursive walk -> IndexEntry[], sort keys, exclude list
+    playlist.ts     Seeded shuffle and chronological order
     media.ts        Photo proxy + cache lookup/populate
-    store.ts        Store interface + KvStore + FileStore
+    store.ts        Store interface + the AES-GCM helpers
+    store-kv.ts     KvStore — Cloudflare KV and the edge cache
+    store-file.ts   FileStore — ~/.drive-slideshow and the LRU disk cache
     config.ts       Defaults, validation, merge
     types.ts        Shared types (below)
   public/
     index.html      Setup page
+    setup.js        Setup page logic
     play.html       Player
-    player.ts       Player logic (bundled to public/player.js)
+    player.js       Player logic
     style.css
+  docs/
+    DEPLOY.md       Step by step, first time
+    USAGE.md        Running an evening
   wrangler.toml
-  scripts/start.sh  caffeinate -dims node dist/node.js
+  scripts/start.sh  caffeinate -dims tsx src/node.ts
   package.json
   README.md
 ```
 
-The only rule that keeps the two modes from drifting: **nothing outside `store.ts`, `worker.ts` and
-`node.ts` may import a Node builtin or a Cloudflare global.** `app.ts` and everything it pulls in
-uses `fetch`, `Request`, `Response`, `crypto` and `URL` only.
+The only rule that keeps the two modes from drifting: **nothing outside `store-kv.ts`,
+`store-file.ts`, `worker.ts` and `node.ts` may import a Node builtin or a Cloudflare global.**
+`app.ts` and everything it pulls in uses `fetch`, `Request`, `Response`, `crypto` and `URL` only.
+
+Two departures from the sketch above, both deliberate:
+
+- **The store is three files, not one.** A top-level `import 'node:fs/promises'` in a module the
+  Worker bundles breaks the build, so the two implementations cannot share a file with the
+  interface. The split is what makes the rule above mechanical rather than a matter of care.
+- **The player is plain JavaScript.** It was going to be TypeScript bundled to `player.js`. The
+  target is an older Chromium on the TV and there is no bundler anywhere else in the deploy path —
+  wrangler serves `public/` verbatim — so a build step would have bought typing at the cost of the
+  one thing worth having here: what is written is exactly what runs on the TV.
 
 ## The store seam
 

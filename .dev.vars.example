@@ -1,0 +1,6 @@
+# Copy to .dev.vars for `wrangler dev`, and export the same names for `npm start`.
+GOOGLE_CLIENT_ID=xxxxxxxx.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=GOCSPX-xxxxxxxx
+# 32 random bytes, base64. Generate with:
+#   node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
+TOKEN_KEY=

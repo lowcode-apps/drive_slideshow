@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slideshow setup</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="wrap">
+    <h1>Drive-to-TV slideshow</h1>
+    <p class="sub" id="mode">…</p>
+
+    <div class="card">
+      <h2>Status</h2>
+      <div class="row"><label>Google</label><span id="st-auth">…</span></div>
+      <div class="row"><label>Items indexed</label><span id="st-count">…</span></div>
+      <div class="row"><label>Last indexed</label><span id="st-when">…</span></div>
+      <div class="row"><label>Cache</label><span id="st-cache">…</span></div>
+      <div class="actions">
+        <a href="/auth/google"><button class="ghost" id="btn-auth">Sign in with Google</button></a>
+        <button id="btn-index">Re-index now</button>
+        <a href="/play"><button class="ghost">Open the player</button></a>
+      </div>
+      <p class="note" id="index-note"></p>
+    </div>
+
+    <div class="card">
+      <h2>Library</h2>
+      <div class="row">
+        <label for="folderId">Drive folder id</label>
+        <input id="folderId" placeholder="from the folder's URL">
+      </div>
+      <div class="row">
+        <label for="exclude">Excluded folder names</label>
+        <input id="exclude" placeholder="Screenshots, WhatsApp Images">
+      </div>
+      <p class="note">
+        Open the folder in Drive and copy the last part of the URL, after
+        <code>/folders/</code>. Excluded names are matched on any subfolder, case-insensitively.
+      </p>
+    </div>
+
+    <div class="card">
+      <h2>Playback</h2>
+      <div class="row">
+        <label for="intervalSec">Seconds per photo</label>
+        <input id="intervalSec" type="number" min="2" max="600">
+      </div>
+      <div class="row">
+        <label for="transitionMs">Cross-fade (ms)</label>
+        <input id="transitionMs" type="number" min="0" max="5000" step="50">
+      </div>
+      <div class="row">
+        <label for="order">Order</label>
+        <select id="order">
+          <option value="random">random</option>
+          <option value="chronological">chronological</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="targetWidth">Photo width</label>
+        <select id="targetWidth">
+          <option value="3840">3840 — TV browser on the 4K panel</option>
+          <option value="1920">1920 — AirPlay mirroring</option>
+          <option value="1280">1280 — slow connection</option>
+        </select>
+      </div>
+      <div class="row">
+        <label for="cacheGB">Disk cache cap, GB (Mac mode only)</label>
+        <input id="cacheGB" type="number" min="0" max="100" step="0.5">
+      </div>
+      <div class="actions">
+        <button id="btn-save">Save</button>
+        <span id="save-note" class="note"></span>
+      </div>
+    </div>
+  </div>
+
+  <script src="/setup.js"></script>
+</body>
+</html>

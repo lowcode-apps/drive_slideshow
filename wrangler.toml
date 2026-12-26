@@ -1,0 +1,24 @@
+name = "drive-slideshow"
+main = "src/worker.ts"
+compatibility_date = "2026-12-01"
+
+# `/play` resolves to play.html and `/` to index.html under the default
+# html_handling. Assets win for paths that exist; everything else (/api/*,
+# /auth/*, /media/*) falls through to the Worker.
+[assets]
+directory = "public"
+
+# Create with: wrangler kv namespace create KV
+# then paste the id here.
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# Nightly re-index at 03:00 UTC.
+[triggers]
+crons = ["0 3 * * *"]
+
+[vars]
+# Public, non-secret. Secrets (GOOGLE_CLIENT_SECRET, TOKEN_KEY) go in via
+# `wrangler secret put`, never here.
+GOOGLE_CLIENT_ID = ""

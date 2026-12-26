@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Slideshow</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="player">
+  <div class="stage">
+    <img class="layer" id="layer-a" alt="">
+    <img class="layer" id="layer-b" alt="">
+  </div>
+
+  <div class="banner" id="banner">
+    Google sign-in has expired. <a href="/auth/google">Sign in again</a> — cached photos keep playing.
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="name" id="ov-name"></div>
+    <div class="meta" id="ov-meta"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="message" id="message">
+    <div id="message-text"></div>
+    <div><a href="/">Open the setup page</a></div>
+  </div>
+
+  <script src="/player.js"></script>
+</body>
+</html>
