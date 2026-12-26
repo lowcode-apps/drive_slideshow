@@ -61,8 +61,8 @@ Chromecast is out: Samsung Tizen TVs have no Chromecast receiver, so Chrome’s 
 + Google Drive, 54 GB → Slideshow server (Node, port 8080): HTTPS · OAuth refresh token · scope drive.readonly
 + Slideshow server (Node, port 8080) ↔ Local store
 + Slideshow server (Node, port 8080) → Player page /play (full-screen browser): http://localhost:8080 · /api/playlist · /media/:id
-+ Player page /play (full-screen browser) → Samsung Smart TV
-+ Samsung S23 ⇢ MacBook Pro M5 (controller): AirPlay 2 mirroring (v1) · HDMI as fallback · WebSocket (v2)
++ Player page /play (full-screen browser) → Samsung Smart TV: AirPlay 2 mirroring · HDMI as fallback
++ Samsung S23 ⇢ MacBook Pro M5 (controller): WebSocket (v2)
 
 Solid arrows are v1, dashed are v2, drawn for the Mac mode. The browser never talks to Google: every byte goes through the server, which holds the token and the cache. The Cloudflare mode below moves that server to the edge; the code is the same.
 
@@ -125,7 +125,7 @@ Why not browser-only, as first proposed: the browser token flow (Google Identity
 
 ## Google Drive access
 
-Authorization-code flow with a refresh token stored on the Mac, scope drive.readonly.
+Authorization-code flow with a refresh token held server-side — in KV on Cloudflare, in a file on the Mac — scope drive.readonly.
 
 1. Create a Google Cloud project (a personal Gmail is fine), enable the Drive API, and create an OAuth client of type Web application with two redirects: https://&#60;app>.workers.dev/oauth/callback for Cloudflare and http://localhost:8080/oauth/callback for the Mac.
 2. Consent screen: user type External, publishing status Testing, your own Gmail added as a test user. No verification is needed for personal use.
@@ -189,8 +189,8 @@ Photos show for 10 s with a 600 ms cross-fade. From v2, videos play to the end (
 | GET /api/status | Auth state, index size, last indexed, cache usage |
 | POST /api/index | Rebuild the index for the configured folder |
 | GET /api/playlist?order=random&seed=... | Ordered item ids with type, taken time, width, height, duration |
-| GET /media/:id/photo?w=1920 | Resized JPEG via the Drive thumbnail, cached |
-| GET /media/:id/video | Video bytes with Range passthrough |
+| GET /media/:id/photo?w=3840 | Resized JPEG via the Drive thumbnail, cached (w=1920 on the AirPlay path) |
+| GET /media/:id/video (v2) | Video bytes with Range passthrough |
 | GET and PUT /api/config | Read and change settings |
 | WS /ws | Player state and remote commands (v2) |
 
