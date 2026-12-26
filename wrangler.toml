@@ -12,7 +12,7 @@ directory = "public"
 # then paste the id here.
 [[kv_namespaces]]
 binding = "KV"
-id = "PASTE_KV_NAMESPACE_ID_HERE"
+id = "56fd4527b9274959ae1f8c79e09a5fb2"
 
 # Nightly re-index at 03:00 UTC.
 [triggers]
@@ -21,4 +21,4 @@ crons = ["0 3 * * *"]
 [vars]
 # Public, non-secret. Secrets (GOOGLE_CLIENT_SECRET, TOKEN_KEY) go in via
 # `wrangler secret put`, never here.
-GOOGLE_CLIENT_ID = ""
+GOOGLE_CLIENT_ID = "669403183249-b8u6905s2pp22v07jk64ppcigpsi34u8.apps.googleusercontent.com"
