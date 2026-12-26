@@ -188,6 +188,7 @@ then mirror to the TV over AirPlay. State lives in `~/.drive-slideshow/`
 | --- | --- | --- |
 | `redirect_uri_mismatch` | The URI in Google does not match the host you opened | Copy it character for character from the browser's address bar, including `https://` |
 | "Access blocked: app not verified" | Your Gmail is not a test user | OAuth consent screen → Test users → add it |
+| Re-index fails with a wall of JSON mentioning `SERVICE_DISABLED` | The Drive API was never enabled on the project — sign-in works regardless, so it is easy to miss | Open the `activationUrl` in the error, press **Enable**, wait a minute, re-index. See `bugs/001` |
 | "Google returned no refresh token" | A repeat authorisation without `prompt=consent` | Revoke at <https://myaccount.google.com/permissions> and sign in again |
 | Setup says *signed out* after a week | The 7-day Testing expiry — expected | Click **Sign in again**. The show keeps playing meanwhile |
 | Player: "No index yet" | Folder not set, or never indexed | Setup page → folder id → Save → Re-index now |
