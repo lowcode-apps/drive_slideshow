@@ -15,24 +15,31 @@ setup page first; mirroring only carries 1080p.
 
 ## Controls
 
-The TV remote and the Mac keyboard do the same things.
+Three ways to drive it, all doing the same things. The buttons appear along the
+bottom whenever you move the pointer, touch the screen or press a key, and fade
+away again after three seconds.
 
-| Do this | TV remote | Keyboard |
-| --- | --- | --- |
-| Pause / resume | **OK** | **Space** |
-| Next photo | **▶** | **→** |
-| Previous photo | **◀** | **←** |
-| Switch random ⇄ chronological | — | **R** |
-| Show date, folder, file name | — | **I** |
-| Full screen | — | **F** |
-| Leave full screen | — | **Esc** |
+| Do this | On screen | TV remote | Keyboard |
+| --- | --- | --- | --- |
+| Pause / resume | ⏸ | **OK** | **Space** |
+| Next photo | ⏭ | **▶** | **→** |
+| Previous photo | ⏮ | **◀** | **←** |
+| Show date, folder, file name | ⓘ | — | **I** |
+| Full screen | ⛶ | — | **F** |
+| Switch random ⇄ chronological | — | — | **R** |
+| Leave full screen | — | — | **Esc** |
 
 Pause holds the current photo indefinitely — the timer stops rather than slows,
 so you can leave it on one picture all evening. **R** reshuffles, which means the
 position resets; **←** and **→** keep their place in the existing order.
 
-The cursor disappears after two seconds of stillness, and there is no UI on screen
-at any point.
+**On the TV**, the Samsung remote works two ways. Its D-pad arrows and **OK** act
+directly, with no need to aim at anything. If you prefer the pointer, the buttons
+are ordinary tap targets — one click to wake them, a second to press one, the same
+as a phone.
+
+Between interactions the cursor and the buttons both disappear, so an evening
+nobody touches shows nothing but the photographs.
 
 ## The setup page
 

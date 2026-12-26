@@ -33,7 +33,7 @@ Two display paths serve the same URL. B, the TV’s own browser opening the Clou
 | Path | How it works | Needs | Pros | Cons |
 | --- | --- | --- | --- | --- |
 | A. AirPlay 2 mirroring (v1) | Mac Screen Mirroring to the TV; player full-screen in Safari or Chrome | Samsung TV 2018 or newer, same Wi-Fi | Zero code; audio comes along; Safari plays HEVC natively | Mac stays awake and in the room; mirroring tops out at 1080p |
-| B. TV browser runs the player (v2) | TV’s Internet app opens https://&#60;app>.workers.dev/play (or http://mac.local:8080/play in Mac mode) | Cloudflare deployment or a LAN-bound Mac server; a Tizen browser test | No Mac needed in Cloudflare mode; TV renders at native 4K | Tizen’s browser is an old Chromium build: HEVC playback and newer JS need a spike; no keyboard, so the phone remote becomes required |
+| B. TV browser runs the player (v2) | TV’s Internet app opens https://&#60;app>.workers.dev/play (or http://mac.local:8080/play in Mac mode) | Cloudflare deployment or a LAN-bound Mac server; a Tizen browser test | No Mac needed in Cloudflare mode; TV renders at native 4K | Tizen’s browser is an old Chromium build: HEVC playback and newer JS need a spike; no keyboard, so playback is driven by the D-pad and the on-screen controls until the phone remote lands in v2 |
 | C. HDMI cable | TV as a second display, player on it | USB-C to HDMI | Any TV, 4K, no network dependence for the picture | Cable across the room; Mac in the room |
 | D. Phone Smart View | S23 mirrors to the TV and runs the player in its browser | Samsung Smart View | No Mac needed | Battery and heat; no cache; not a primary path |
 
@@ -174,8 +174,9 @@ Photos show for 10 s with a 600 ms cross-fade. From v2, videos play to the end (
 - Fit: letterboxed on black, no cropping, portrait photos included. Ken Burns pan and zoom is a v3 option.
 - Info overlay (toggle): date taken, folder, file name, position in the list.
 - Keyboard on the Mac (the TV remote’s arrows and OK map to the same actions in its browser): Space pause or resume, Left and Right previous or next, R random or chronological, M mute, I info, F full-screen, Esc exit.
+- On-screen controls: previous, pause, next, info and full-screen, as tap targets for anything without a keyboard — a phone, or a TV remote in pointer mode. They are not in the tab order, so the D-pad arrows stay previous and next rather than moving focus between buttons.
 - Keep-awake: on the TV, turn off the screensaver and auto power-off in the TV’s settings; on the Mac, the player requests the browser Wake Lock and the start script wraps the server in caffeinate -dims so the display and the AirPlay session stay up.
-- Cursor hidden after 2 s without movement; no UI chrome on screen.
+- Cursor and the on-screen controls both hidden after 3 s without a pointer, touch or key; a hands-off evening therefore still shows nothing but the photo.
 - Phone remote (v2): the /remote page on the S23 sends the same commands over WebSocket, and the player broadcasts the current item and state so the phone shows what is on screen.
 
 ## API and config

@@ -23,6 +23,29 @@
 
   <div class="toast" id="toast"></div>
 
+  <!-- Auto-hides with the cursor, so a hands-off evening still has a bare screen.
+       tabindex="-1" keeps these out of the tab order: on a TV remote the arrow
+       keys are worth more as previous/next than as focus movement. -->
+  <div class="controls" id="controls">
+    <button class="ctl" id="ctl-prev" type="button" tabindex="-1" aria-label="Previous photo" title="Previous (left arrow)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h3v14H6zM20 5v14L9 12z"/></svg>
+    </button>
+    <button class="ctl ctl-main" id="ctl-play" type="button" tabindex="-1" aria-label="Pause" title="Pause or resume (space)">
+      <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>
+    </button>
+    <button class="ctl" id="ctl-next" type="button" tabindex="-1" aria-label="Next photo" title="Next (right arrow)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5h3v14h-3zM4 5v14l11-7z"/></svg>
+    </button>
+    <span class="ctl-sep"></span>
+    <button class="ctl" id="ctl-info" type="button" tabindex="-1" aria-label="Show photo details" title="Date, folder and file name (I)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z"/></svg>
+    </button>
+    <button class="ctl" id="ctl-full" type="button" tabindex="-1" aria-label="Full screen" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5v2H6v3zm11-5h5v5h-2V6h-3zM6 15v3h3v2H4v-5zm12 3v-3h2v5h-5v-2z"/></svg>
+    </button>
+  </div>
+
   <div class="message" id="message">
     <div id="message-text"></div>
     <div><a href="/">Open the setup page</a></div>

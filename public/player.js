@@ -194,9 +194,17 @@ function keepAwake() {
 
 /* --- input -------------------------------------------------------------- */
 
+function togglePause() {
+  state.paused = !state.paused
+  document.body.classList.toggle('paused', state.paused)
+  $('#ctl-play').setAttribute('aria-label', state.paused ? 'Resume' : 'Pause')
+  toast(state.paused ? 'paused' : 'playing')
+}
+
 function toggleInfo() {
   state.infoOn = !state.infoOn
   $('#overlay').classList.toggle('on', state.infoOn)
+  $('#ctl-info').classList.toggle('on', state.infoOn)
 }
 
 function toggleFullscreen() {
@@ -216,8 +224,7 @@ document.addEventListener('keydown', function (e) {
     case ' ':
     case 'Enter':                       // the TV remote's OK button
       e.preventDefault()
-      state.paused = !state.paused
-      toast(state.paused ? 'paused' : 'playing')
+      togglePause()
       break
     case 'ArrowRight': jump(1); break
     case 'ArrowLeft': jump(-1); break
@@ -230,11 +237,32 @@ document.addEventListener('keydown', function (e) {
 })
 
 var idleTimer = null
-document.addEventListener('mousemove', function () {
+function noteActivity() {
   document.body.classList.remove('idle')
   clearTimeout(idleTimer)
-  idleTimer = setTimeout(function () { document.body.classList.add('idle') }, 2000)
+  idleTimer = setTimeout(function () { document.body.classList.add('idle') }, 3000)
+}
+;['mousemove', 'pointerdown', 'touchstart', 'keydown'].forEach(function (evt) {
+  document.addEventListener(evt, noteActivity, { passive: true })
 })
+
+/*
+ * The buttons exist because the TV has no keyboard and the phone remote is v2.
+ * Blurring after a click matters: a focused button would otherwise take the
+ * remote's OK key as well as the global handler, and pause twice.
+ */
+function onTap(id, fn) {
+  $(id).addEventListener('click', function (e) {
+    e.preventDefault()
+    e.currentTarget.blur()
+    fn()
+  })
+}
+onTap('#ctl-prev', function () { jump(-1) })
+onTap('#ctl-play', togglePause)
+onTap('#ctl-next', function () { jump(1) })
+onTap('#ctl-info', toggleInfo)
+onTap('#ctl-full', toggleFullscreen)
 
 document.addEventListener('visibilitychange', function () {
   if (document.visibilityState === 'hidden') flushPosition(true)
@@ -293,7 +321,7 @@ async function boot() {
   pollStatus()
   setInterval(pollStatus, 60000)
   setInterval(function () { flushPosition(false) }, 60000)
-  idleTimer = setTimeout(function () { document.body.classList.add('idle') }, 2000)
+  noteActivity()
 
   run()
 }
